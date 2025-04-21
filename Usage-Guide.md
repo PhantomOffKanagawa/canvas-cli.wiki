@@ -9,7 +9,7 @@ CanvasLMS-CLI provides several commands to interact with Canvas:
 - [`config`](#configuration-commands): Manage configuration settings
 - [`init`](#project-initialization): Set up a project directory for a specific assignment
 - [`push`](#submitting-assignments): Submit files to Canvas assignments
-- [`pull`](#downloading-assignment-content-coming-soon): Download assignment descriptions and files (coming soon)
+- [`pull`](#downloading-assignment-submissions): Download assignment submissions
 - [`status`](#view-local-status): Check status of courses and assignments
 - [`help`](#global-options): Display help information
 
@@ -145,37 +145,29 @@ canvas status --course_details
 canvas status all
 ```
 
-## Downloading Assignment Content (Coming Soon)
+## Downloading Assignment Submissions
 
-The `pull` command will allow you to download assignment descriptions, instructions, and related files.
+The `pull` command will allow you to download submissions.
 
 ```bash
-# Basic usage (download to README.md by default)
+# Basic usage download to current directory by default
 canvas pull -cid 12345 -aid 67890
-
-# Specify output file
-canvas pull -cid 12345 -aid 67890 -o instructions.md
 
 # Download to a specific directory
 canvas pull -cid 12345 -aid 67890 -od ./assignment_files
-
-# Download PDF attachments
-canvas pull -cid 12345 -aid 67890 -pdf
-
-# Convert HTML to better Markdown
-canvas pull -cid 12345 -aid 67890 -convert
-
-# Fix Canvas file links to be downloadable
-canvas pull -cid 12345 -aid 67890 -cdl
 ```
 
-Planned options include:
+### Pull Command Options (In Development)
+
+- `-cid`, `--course_id`: Canvas Course ID (integer)
+- `-aid`, `--assignment_id`: Canvas Assignment ID (integer)
+- `-t`, `--tui`: Use interactive Text-based User Interface to select course/assignment
+- `--fallback`: Fallback to a basic TUI if the full interface is unavailable
+- `-dt`, `--download-tui`: Use interactive TUI to select download
 - `-o`, `--output`: Output filename (default: README.md)
-- `-od`, `--output-directory`: Directory for downloaded files
-- `-pdf`: Download linked PDFs
-- `-html`: Keep HTML format instead of converting to Markdown
-- `-cdl`, `--convert-links`: Add clean download links for Canvas files
-- `-dla`, `--download-all`: Download all linked files
+- `-od`, `--output-dir`: Directory for downloaded files (default: current directory)
+- `-f`, `--force`: Overwrite existing files
+- `-dl`, `--download-latest`: Download the latest assignment submission
 
 ## Interactive Mode (TUI)
 

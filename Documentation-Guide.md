@@ -107,13 +107,13 @@ For each major feature, provide:
 Example:
 
 ```markdown
-## Pull Command
+## Clone Command
 
-The `pull` command downloads assignment descriptions and related files from Canvas.
+The `clone` command downloads assignment descriptions and related files from Canvas.
 
 ### Basic Usage
 
-`canvas pull -cid 12345 -aid 67890`
+`canvas clone -cid 12345 -aid 67890`
 
 ### Options
 
