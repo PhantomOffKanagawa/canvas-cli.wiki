@@ -126,17 +126,49 @@ The `pull` command downloads assignment descriptions and related files from Canv
 
 ## API Documentation
 
-Document the Canvas API endpoints used by the application:
-
-```markdown
 ### Canvas API Endpoints
 
-| Endpoint | Description |
-|----------|-------------|
-| `GET /courses` | List user's courses |
-| `GET /courses/{course_id}/assignments` | List assignments in course |
-| `POST /courses/{course_id}/assignments/{assignment_id}/submissions` | Submit assignment |
+| Endpoint | Method | Description | Parameters | Returns |
+|----------|--------|-------------|-----------|---------|
+| `/courses` | GET | Lists all active courses for the current user | `enrollment_state=active`, `include[]=favorites`, `per_page=100` | Array of course objects sorted by favorite status and name |
+| `/courses/{course_id}` | GET | Gets detailed information about a specific course | Optional properties in params | Course object with details |
+| `/courses/{course_id}/assignments` | GET | Lists all assignments for a specific course | `per_page=100` | Array of assignment objects sorted by status and due date |
+| `/courses/{course_id}/assignments/{assignment_id}` | GET | Gets detailed information about a specific assignment | None | Assignment object with details |
+| `/courses/{course_id}/assignments/{assignment_id}/submissions/self` | GET | Gets the current user's submission for a specific assignment | None | Submission object with details |
+| `/courses/{course_id}/assignments/{assignment_id}/submissions/self/files` | POST | Initiates file upload for assignment submission | `name`, `size`, `content_type`, `on_duplicate` | Upload URL and parameters |
+| `{upload_url from previous response}` | POST | Uploads file data to specified URL | Upload parameters from previous response | File ID and other file details |
+| `/courses/{course_id}/assignments/{assignment_id}/submissions` | POST | Submits an assignment with uploaded file(s) | `submission_type`, `file_ids` | Submission confirmation |
+
+### API Parameters Details
+
+#### GET /courses
+- `enrollment_state=active`: Filters courses by enrollment state
+- `include[]=favorites`: Includes information about whether courses are favorited
+- `per_page=100`: Limits results to 100 courses per page
+
+#### POST /courses/{course_id}/assignments/{assignment_id}/submissions/self/files
+- `name`: Filename of the submission
+- `size`: Size in bytes of the file
+- `content_type`: MIME type of the file (default: "application/octet-stream")
+- `on_duplicate`: Action to take if file already exists (default: "overwrite")
+
+#### POST /courses/{course_id}/assignments/{assignment_id}/submissions
+- `submission_type`: Type of submission (e.g., "online_upload")
+- `file_ids`: Array of file IDs to include in the submission
+
+### Authentication
+
+All API requests require an authentication token provided in the Authorization header:
 ```
+Authorization: Bearer {token}
+```
+
+### Response Handling
+
+The application handles API responses by:
+1. Sorting and filtering results for better usability
+2. Error handling with detailed error messages
+3. Converting date strings to readable format
 
 ## Maintaining Documentation
 
