@@ -105,6 +105,10 @@ Follow the interactive prompts to select your course and assignment.
 
    Check that your API token is valid and correctly entered. Tokens have specific permissions and may expire.
 
+3. **error: externally-managed-environment**
+
+   Check you are in a virtual environment if you want to use one, else I recommend using "pipx" for a global installation.
+
 ### Getting Help
 
 If you encounter any issues not covered here:
